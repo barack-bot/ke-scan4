@@ -1,0 +1,38 @@
+{{define "finding_card"}}
+<div class="finding-card" style="border-bottom: 1px solid var(--border-subtle); padding: var(--spacing-lg);">
+    <div style="display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: var(--spacing-md); margin-bottom: var(--spacing-md);">
+        <div>
+            <div style="display: flex; align-items: center; gap: var(--spacing-sm); flex-wrap: wrap;">
+                <span class="badge badge-{{.Severity}}">{{.Severity | toUpper}}</span>
+                <span class="badge badge-info" style="background: rgba(59, 130, 246, 0.1);">{{.Category | toUpper}}</span>
+                {{if .CVEID}}
+                <span class="badge" style="background: rgba(16, 185, 129, 0.1);">{{.CVEID}}</span>
+                {{end}}
+            </div>
+            <h4 style="margin-top: var(--spacing-sm);">{{.Title}}</h4>
+        </div>
+        <button class="btn-secondary btn-sm" onclick="toggleDetails('finding-{{.ID}}')">Details ▼</button>
+    </div>
+    
+    <div id="finding-{{.ID}}" style="display: none;">
+        <p class="text-muted" style="margin-bottom: var(--spacing-md);">{{.Description}}</p>
+        
+        {{if .ODPCSection}}
+        <div style="background: var(--bg-elevated); padding: var(--spacing-md); border-radius: var(--radius-md); margin-bottom: var(--spacing-md);">
+            <strong>📖 DPA 2019 Reference:</strong>
+            <p class="text-small text-muted">{{.ODPCSection}}</p>
+        </div>
+        {{end}}
+        
+        <div style="background: var(--bg-elevated); padding: var(--spacing-md); border-radius: var(--radius-md); margin-bottom: var(--spacing-md);">
+            <strong>🔧 Remediation:</strong>
+            <p class="text-small text-muted">{{.Remediation}}</p>
+        </div>
+        
+        <div>
+            <strong>📸 Evidence:</strong>
+            <p class="text-small text-muted">{{.Evidence}}</p>
+        </div>
+    </div>
+</div>
+{{end}}

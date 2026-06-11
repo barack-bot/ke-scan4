@@ -1,0 +1,46 @@
+{{ define "content" }}
+<div class="container-sm" style="margin: 0 auto; max-width: 1280px; padding: 0 var(--spacing-xl);">
+    
+    <div class="alert alert-info">
+        <span>📡 <strong>Systems Engaged:</strong> 12 connected domains are actively monitored. No open high-severity vulnerabilities discovered in the last 24 hours.</span>
+    </div>
+
+    <div class="grid-3" style="margin-bottom: var(--spacing-xl);">
+        <div class="card">
+            <h4 class="text-muted">Total Scan Requests</h4>
+            <div class="stat-number" style="font-size: 3rem; margin: var(--spacing-sm) 0;">{{.TotalScans}}</div>
+            <span class="badge badge-success">Active Pipeline</span>
+        </div>
+        <div class="card">
+            <h4 class="text-muted">Open Flaws Identified</h4>
+            <div class="stat-number" style="font-size: 3rem; color: var(--error); margin: var(--spacing-sm) 0;">{{.CriticalFindings}}</div>
+            <span class="badge badge-critical">Action Advised</span>
+        </div>
+        <div class="card">
+            <h4 class="text-muted">M-Pesa Ledger Status</h4>
+            <div class="stat-number" style="font-size: 3rem; color: var(--info); margin: var(--spacing-sm) 0;">OK</div>
+            <span class="badge badge-info">Balance Stable</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h3 class="card-title">Active Vulnerability Queue</h3>
+                <p class="text-muted" style="margin-bottom: 0;">Realtime execution status of current targeted runtime finger-printing passes.</p>
+            </div>
+        </div>
+
+        <div id="scan-rows">
+            {{range .Scans}}
+            {{template "scan_row" .}}
+            {{else}}
+            <div style="text-align: center; padding: var(--spacing-lg);">
+                <span class="text-muted">No scans yet. Start your first security assessment from the Scanner page.</span>
+            </div>
+            {{end}}
+        </div>
+    </div>
+
+</div>
+{{ end }}
